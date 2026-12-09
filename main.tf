@@ -6,5 +6,13 @@ resource "aws_lambda_provisioned_concurrency_config" "lambda_provisioned_concurr
   qualifier                         = each.value.qualifier
   region                            = each.value.region
   skip_destroy                      = each.value.skip_destroy
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      update = timeouts.value.update
+    }
+  }
 }
 

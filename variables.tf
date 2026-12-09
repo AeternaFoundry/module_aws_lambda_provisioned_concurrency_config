@@ -8,6 +8,9 @@ Required:
 Optional:
     - region
     - skip_destroy
+    - timeouts (block):
+        - create (optional)
+        - update (optional)
 EOT
 
   type = map(object({
@@ -16,6 +19,10 @@ EOT
     qualifier                         = string
     region                            = optional(string)
     skip_destroy                      = optional(bool)
+    timeouts = optional(object({
+      create = optional(string)
+      update = optional(string)
+    }))
   }))
   validation {
     condition = alltrue([
